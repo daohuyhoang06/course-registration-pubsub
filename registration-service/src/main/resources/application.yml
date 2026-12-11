@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: registration-service
+  config:
+    import: classpath:pubsub-common.yml

@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: email-service
+  config:
+    import: classpath:pubsub-common.yml
+app:
+  consumer-queue: ${CONSUMER_QUEUE:course.email.queue}

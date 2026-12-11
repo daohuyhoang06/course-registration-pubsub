@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: tuition-service
+  config:
+    import: classpath:pubsub-common.yml
+app:
+  consumer-queue: ${CONSUMER_QUEUE:course.tuition.queue}
+  tuition-per-credit: ${TUITION_PER_CREDIT:500000}

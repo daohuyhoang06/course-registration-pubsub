@@ -1,0 +1,27 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: "off"
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    connection-timeout: 5s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        concurrency: 1
+        max-concurrency: 1
+        prefetch: 1
+        default-requeue-rejected: false
+logging:
+  level:
+    root: WARN
+app:
+  demo:
+    shared-queue: ${SHARED_QUEUE_MODE:false}
